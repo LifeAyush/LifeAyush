@@ -13,7 +13,8 @@ The infrastructure that turns an LLM into an agent that uses tools, keeps state 
 - **Agent loop with hard stop conditions:** every run ends in a final answer, `max_iterations`, a wall-clock timeout, a token budget, or a model error. It never just hangs.
 - **Typed tool registry:** one pydantic model gives both the JSON Schema the model sees and the validation, so they can't drift apart. Bad arguments, exceptions and timeouts go back to the model as errors it can correct.
 - **Provider-agnostic:** works with any OpenAI-compatible `/chat/completions` server, with retries on 429/5xx. There are scripted and demo models for keyless tests.
-- **Phase 1 of 8.** Next come event-sourced sessions, tool workers, a Docker sandbox, a context engine, subagents and a distributed deployment.
+- **Event-sourced sessions:** every run appends typed events to a store (in-memory or SQLite), and **a run's answer, stop reason and step trace can be rebuilt from its events alone** ([replay is tested against live runs](https://github.com/LifeAyush/harness#what-works-now)).
+- **Phase 2 of 8.** Next come tool workers, a Docker sandbox, a context engine, subagents and a distributed deployment.
 
 ### Agent tooling
 
