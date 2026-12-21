@@ -1,15 +1,15 @@
 # Ayush Patil
 
-**I find the gap. I design the system. I ship it.**
+I studied polymer science at IIT Roorkee. I became a software engineer by building things.
 
-Founding engineer at **Breathe**, previously **Anakin (YC S21)**. I've spent my career as one of the first one or two engineers at a company, owning products from the first diagnosis to production. I work remotely across time zones. Right now I'm building agent infrastructure in public, starting from the loop and moving up.
+Today I'm a founding engineer at Breathe, where I build ESG software. Outside work, I pick something I don't understand and build a small version of it.
 
 ## Building now
 
-### [harness](https://github.com/LifeAyush/harness): an agent runtime from first principles
+**[harness](https://github.com/LifeAyush/harness)** (Python): an agent harness from scratch, to find out how they work inside. No LangChain or LangGraph.
 
-The infrastructure that turns an LLM into an agent that uses tools, keeps state and stops reliably. It doesn't use LangChain or LangGraph: the loop, tool registry and provider boundary are written by hand so each piece can be understood and replaced.
-
+- **Working:** the agent loop, typed tools, an event log, and replaying a finished run from that log.
+- **Next:** the first run with a live model, picking up after a crash, and a sandbox.
 - **Agent loop with hard stop conditions:** every run ends in a final answer, `max_iterations`, a wall-clock timeout, a token budget, or a model error. It never just hangs.
 - **Typed tool registry:** one pydantic model gives both the JSON Schema the model sees and the validation, so they can't drift apart. Bad arguments, exceptions and timeouts go back to the model as errors it can correct.
 - **Provider-agnostic:** works with any OpenAI-compatible `/chat/completions` server, with retries on 429/5xx. There are scripted and demo models for keyless tests.
@@ -28,20 +28,15 @@ The infrastructure that turns an LLM into an agent that uses tools, keeps state 
 
 ## Work
 
-- **Breathe** · Founding Engineer · 2025 – present. ESG data platform used by 40+ enterprises (Swiggy, CEAT, Paytm, Rubix). I shipped the Supplier Intelligence product line, an AST-based Formula Manager (**~40% less manual entry**), Isolation Forest anomaly detection (**~20% fewer audit corrections**) and Scope 3 mapping on Pinecone (**1M+ vectors**).
-- **Anakin (YC S21)** · Backend, Infra & Data · 2024 – 2025. Built an account system for **30+ services** at **~10 ms, 3–4K TPS**, and AWS ETL pipelines ingesting **200K+ products**.
-- **Foxledger Studio** · Full-Stack & UI/UX · 2022 – 2024. Web3 products for 20+ communities (BAYC, Azuki, Doodles). **22K+ users** on Arcadeverse.
+- **Breathe** (2025 to now): semantic search that matches what a company buys to the right emission factor, a formula builder customers use themselves, and anomaly detection.
+- **Anakin, YC S21** (2024 to 2025): data pipelines on AWS, and an account system shared by 30+ scraping services.
+- **Freelance** (2022 to now): a video editor that runs in the browser, with its own rendering engine, and sites for clients in the UK, France, Japan and India.
+- **Foxledger Studio** (2022 to 2024): a real-time multiplayer poker game, from the game engine to the sockets.
 
-Day-job commits live on my company account, [AyushP672](https://github.com/AyushP672) (1,000+ private contributions this year).
-
-**Stack:** Python, TypeScript, Go, React, Node · PostgreSQL, Redis, Pinecone · Docker, AWS (ECS, SQS, S3, EventBridge)
+My work commits are on [AyushP672](https://github.com/AyushP672).
 
 ## Say hi
 
-Stuck on an agent loop, a flaky pipeline, or a prototype that needs to become a real system? I'm always up to dig into it with you. No pitch, just two engineers looking at the problem.
+If you're building something similar, or you think I got something wrong, I'd like to hear about it.
 
-<a href="https://cal.com/ayush-patil-s2zg3v/30min"><img alt="Book a 30 min chat on Cal.com" src="https://cal.com/book-with-cal-dark.svg" /></a>
-
-[Cal.com](https://cal.com/ayush-patil-s2zg3v/30min) · [LinkedIn](https://www.linkedin.com/in/lifeayush/) · [X](https://x.com/ayushpatil_dev) · [Email](mailto:ayushypatil.work@gmail.com)
-
-<sub>IIT Roorkee · Bengaluru, India</sub>
+[Book 30 minutes](https://cal.com/ayush-patil-s2zg3v/30min) · [LinkedIn](https://www.linkedin.com/in/lifeayush/) · [Email](mailto:ayushypatil.work@gmail.com)
